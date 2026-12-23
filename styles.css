@@ -33,6 +33,14 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
+  scrollbar-gutter: stable;
+  background-color: transparent;
+}
+
+@supports not (scrollbar-gutter: stable) {
+    html {
+        overflow-y: scroll;
+    }
 }
 
 main {
@@ -341,4 +349,9 @@ footer .navbar-brand:hover {
     max-width: 180px;
     margin-bottom: 1.5rem;
   }
+}
+
+#navigation-bar {
+    min-height: 64px;
+    background-color: var(--bs-tertiary-bg);
 }

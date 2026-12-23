@@ -92,7 +92,6 @@
 
                 <!-- Accordion -->
                 <div class="accordion sit-accordion" id="sitAccordion">
-
                     <!-- Project 1: TeachIT -->
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="heading1">
@@ -183,7 +182,7 @@
                                     <div class="col-md-6">
                                         <div class="section-card">
                                             <h3>Reflection</h3>
-                                            <p>Our team worked closely with our clients and other development teams to create the best sites possible. I have been very grateful to be a part of a larger community which is striving to make a difference. This was a fun experience and it allowed me to be more involved with the process of creation and testing of websites. I was also provided some creative freedom to created posts for the team's social media accounts. I also enjoyed working with an industry mentor to help me to better understand my field.</p>
+                                            <p>Our team worked closely with our clients and other development teams to create the best sites possible. I have been very grateful to be a part of a larger community which is striving to make a difference. This was a fun experience and it allowed me to be more involved with the process of creation and testing of websites. I was also provided some creative freedom to create posts for the team's social media accounts. I also enjoyed working with an industry mentor to help me to better understand my field.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -226,32 +225,32 @@
                                     <div class="col-md-6">
                                         <div class="section-card">
                                             <h3>The Work</h3>
-                                            <p>We worked as a team to edit and improve our client's website. We made sure to priority making the site accessible and visible to search engines. This work included using Figma and Wix to manage websites and make coding edits. We followed the client's design patterns to create a consistent and coherent experience for users.</p>
+                                            <p>We worked as a team to edit and improve our client's website. We prioritized accessibility and search visibility. This work included using Figma and Wix to manage websites and make coding edits. We followed the client's design patterns to create a consistent and coherent experience for users.</p>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="section-card">
                                             <h3>Reflection</h3>
-                                            <p>We worked as a team to edit and improve our client's website. We made sure to priority making the site accessible and visible to search engines. This work included using Figma and Wix to manage websites and make coding edits. We followed the client's design patterns to create a consistent and coherent experience for users.</p>
+                                            <p>We worked as a team to edit and improve our client's website. We prioritized accessibility and search visibility. This work included using Figma and Wix to manage websites and make coding edits. We followed the client's design patterns to create a consistent and coherent experience for users.</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-
+                    
                     <!-- Project 4: Web Usability Team -->
                     <div class="accordion-item">
-                        <h2 class="accordion-header" id="heading3">
+                        <h2 class="accordion-header" id="heading4">
                             <button class="accordion-button collapsed" type="button"
                                 data-bs-toggle="collapse" data-bs-target="#collapse4"
                                 aria-expanded="false" aria-controls="collapse4">
-                                <img src="Images/Area-Five-Agency-Logo-Cut.png" class="accordion-header-logo" alt="Indiana Phenology logo">
-                                Web Design Team
+                                <img src="Images/Area-Five-Agency-Logo-Cut.png" class="accordion-header-logo" alt="Area Five Agency logo">
+                                Web Usability Team
                             </button>
                         </h2>
                         <div id="collapse4" class="accordion-collapse collapse"
-                            aria-labelledby="heading3" data-bs-parent="#sitAccordion">
+                            aria-labelledby="heading4" data-bs-parent="#sitAccordion">
                             <div class="accordion-body">
                                 <div class="row g-3">
                                     <div class="col-md-4">
@@ -264,7 +263,7 @@
                                         <div class="section-card">
                                             <h3>Problem Statement</h3><!--PROBLEM-->
                                             <p>The web usability team works to test and improve client websites to
-                                                provide consulting and presentate changes.</p>
+                                                provide consulting and present recommendations for improvement.</p>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
@@ -277,10 +276,7 @@
                                     <div class="col-md-6">
                                         <div class="section-card">
                                             <h3>The Work</h3><!--WORK-->
-                                            <p>I was the team lead for the Area Five nonprofit organization. I
-                                                scheduled meetings with our client and my two team members. I
-                                                enjoyed taking on more responsibility and kept the team motivated
-                                                and focused on our goals.</p>
+                                            <p>I led a two-intern team working with the Area Five Agency. I coordinated meetings with the client and team, organized the evaluation work, and kept the group focused on its goals.</p>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
@@ -289,10 +285,7 @@
                                             <p>I enjoyed taking on a leadership role. It was difficult at first, three members
                                                 had to leave early because of classes. This left me and my team with more work
                                                 than we expected. We were able to handle the unexpected change in plans well. We
-                                                worked with our client to review and suggest improvements to the website. Our final
-                                                compiled document had over 40 suggested changes based on several evaluations including:
-                                                accessibility, load optimization, design practices, and mobile responsiveness. I am
-                                                glad I had the opportunity to work with ServeIT.
+                                                worked with our client to review and suggest improvements to the website. Our final report included more than 40 recommendations informed by evaluations of accessibility, page performance, design practices, and mobile responsiveness. We presented our findings and recommendations to the client.
                                             </p>
                                         </div>
                                     </div>
@@ -301,7 +294,7 @@
                         </div>
                     </div>
 
-                    
+
 
                 </div><!-- /.accordion -->
             </div><!-- /.content-card -->
@@ -313,13 +306,14 @@
     <script>
         async function loadComponent(id, file) {
             const res = await fetch(file);
+            if (!res.ok) throw new Error(`Could not load ${file}: ${res.status}`);
             const text = await res.text();
             document.getElementById(id).innerHTML = text;
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            loadComponent("navigation-bar", "navigation-bar.html");
-            loadComponent("footer-bar", "footer-bar.html");
+            loadComponent("navigation-bar", "navigation-bar.html").catch(console.error);
+            loadComponent("footer-bar", "footer-bar.html").catch(console.error);
         });
     </script>
 </body>

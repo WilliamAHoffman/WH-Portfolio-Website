@@ -33,10 +33,10 @@
                     <div class="col-12 text-center">
                         <h1 class="logo-header mb-2">William Hoffman</h1>
                         <p class="main-header mb-1">
-                            Junior at Indiana University Bloomington Luddy School of Informatics, Computing and Engineering
+                            Senior at Indiana University Bloomington’s Luddy School of Informatics, Computing, and Engineering
                         </p>
                         <p class="sub-header mb-1">
-                            Bachelor of Science in Computer Science with Foundations Specialization
+                            B.S. in Computer Science · Expected May 2027
                         </p>
                         <p class="sub-header">
                             Minors: Game Design and Math
@@ -56,13 +56,10 @@
 
                     <div class="col-md-7">
                         <p class="main-paragraph">
-                            I’m a senior studying computer science at Indiana University Bloomington’s Luddy School of Informatics, Computing, and Engineering. 
-                            My interests include game development, procedural generation, simulation, augmented reality, and graphics programming.
-                            I’ve built projects in Unity, Godot, Java, and Python, including an infinite procedural voxel world in C# and a Godot augmented reality add-on developed through undergraduate research at Luddy. 
-                            I’ve also used Python to analyze medical data and compare models for predicting obesity. 
-                            As a Serve IT team lead, I led two interns in evaluating the Area Five Agency’s website and presenting recommendations to the organization.
-                            I enjoy building projects, learning new approaches, and using AI tools to review code and explore alternatives while staying hands-on with the programming. 
-                            I also practice coding through LeetCode and personal projects. I’m looking forward to contributing to challenging software projects and continuing to grow as a developer.
+                            I’m a computer science senior at Indiana University Bloomington interested in game development, procedural generation, simulation, augmented reality, and graphics programming. I’ve built an infinite procedural voxel world in Unity and contributed to a Godot augmented reality add-on through undergraduate research.
+                        </p>
+                        <p class="main-paragraph">
+                            My other experience includes analyzing medical data with Python and leading two interns in a usability evaluation for the Area Five Agency. I enjoy building software, learning new approaches, and taking ownership of the code I write. I’m seeking an opportunity to contribute to a collaborative engineering team after graduating in May 2027.
                         </p>
                     </div>
                 </div>
@@ -82,13 +79,14 @@
     <script>
         async function loadComponent(id, file) {
             const res = await fetch(file);
+            if (!res.ok) throw new Error(`Could not load ${file}: ${res.status}`);
             const text = await res.text();
             document.getElementById(id).innerHTML = text;
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            loadComponent("navigation-bar", "navigation-bar.html");
-            loadComponent("footer-bar", "footer-bar.html");
+            loadComponent("navigation-bar", "navigation-bar.html").catch(console.error);
+            loadComponent("footer-bar", "footer-bar.html").catch(console.error);
         });
     </script>
 </body>
